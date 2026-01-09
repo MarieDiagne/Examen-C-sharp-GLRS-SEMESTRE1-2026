@@ -1,0 +1,42 @@
+@model ExamCsharp.Entities.Inscription
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-dark text-white text-center py-3">
+                    <h5 class="mb-0 text-uppercase">Formulaire d'Inscription</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create">
+                        <div class="row g-3">
+                            <div class="col-md-12">
+                                <label class="form-label fw-bold">Année Scolaire (Auto)</label>
+                                <input class="form-control bg-light" value="@ViewBag.AnneeLibelle" disabled />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Étudiant</label>
+                                <select asp-for="EtudiantId" class="form-select border-primary" asp-items="ViewBag.Etudiants"></select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Classe</label>
+                                <select asp-for="ClasseId" class="form-select border-primary" asp-items="ViewBag.Classes"></select>
+                            </div>
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label fw-bold">Montant du versement</label>
+                                <div class="input-group">
+                                    <input asp-for="Montant" type="number" class="form-control" required />
+                                    <span class="input-group-text">CFA</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">Confirmer l'inscription</button>
+                            <a asp-action="Index" class="btn btn-link text-decoration-none text-muted">Retour à la liste</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
